@@ -1,0 +1,186 @@
+ChatGPT | Nano Banana | Seedance, [20 дек. 2026 в 23:53]
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Меню на неделю</title>
+  <style>
+    :root {
+      --ink: #26312b;
+      --muted: #717b73;
+      --green: #426b50;
+      --green-dark: #31553e;
+      --cream: #f7f6f0;
+      --card: #fff;
+      --line: #e7e9e2;
+      --orange: #f1a85b;
+      --shadow: 0 10px 28px rgba(34, 49, 39, .07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 34px 0 24px;
+      background: #edf1e9;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .subtitle { margin: 0; color: var(--muted); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .servings {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 12px;
+      border: 1px solid #dce2d8;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .servings button {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--green-dark);
+      background: #edf3eb;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .servings strong { min-width: 16px; text-align: center; }
+
+    .primary, .secondary {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 650;
+      transition: .15s ease;
+    }
+
+    .primary { color: #fff; background: var(--green); }
+    .primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .secondary { color: var(--green-dark); background: #e9efe6; }
+    .secondary:hover { background: #dfe9dc; }
+
+    main { padding: 26px 0 55px; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 12px 0 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.025em;
+    }
+
+    .hint { color: var(--muted); font-size: 13px; }
+
+    .week {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .meal {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .photo {
+      position: relative;
+      height: 168px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e5eee0, #f6e6ce);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo .emoji {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 64px;
+      pointer-events: none;
+    }
+
+    .day-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #334537;
+      background: rgba(255,255,255,.92);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .meal-body { padding: 15px 16px 16px; }
+    .meal h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.25; }
+    .meal-meta { color: var(--muted); font-size: 13px; }
+    .meal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .meal-actions button { flex: 1; padding: 9px 10px; font-size: 13px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr);
+      gap: 20px;
+      align-items: start;
+      margin-top: 30px;
+    }
+
+    .panel {
+      padding: 20px;
