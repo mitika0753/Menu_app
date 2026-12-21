@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Меню на неделю</title>
+  <style>
+    :root {
+      --ink: #26312b;
+      --muted: #717b73;
+      --green: #426b50;
+      --green-dark: #31553e;
+      --cream: #f7f6f0;
+      --card: #fff;
+      --line: #e7e9e2;
+      --orange: #f1a85b;
+      --shadow: 0 10px 28px rgba(34, 49, 39, .07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 34px 0 24px;
+      background: #edf1e9;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(27px, 4vw, 39px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+
+    .subtitle { margin: 0; color: var(--muted); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .servings {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 12px;
+      border: 1px solid #dce2d8;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .servings button {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--green-dark);
+      background: #edf3eb;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .servings strong { min-width: 16px; text-align: center; }
+
+    .primary, .secondary {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 650;
+      transition: .15s ease;
+    }
+
+    .primary { color: #fff; background: var(--green); }
+    .primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .secondary { color: var(--green-dark); background: #e9efe6; }
+    .secondary:hover { background: #dfe9dc; }
+
+    main { padding: 26px 0 55px; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 12px 0 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.025em;
+    }
+
+    .hint { color: var(--muted); font-size: 13px; }
+
+    .week {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .meal {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .photo {
+      position: relative;
+      height: 168px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e5eee0, #f6e6ce);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo .emoji {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 64px;
+      pointer-events: none;
+    }
+
+    .day-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #334537;
+      background: rgba(255,255,255,.92);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .meal-body { padding: 15px 16px 16px; }
+    .meal h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.25; }
+    .meal-meta { color: var(--muted); font-size: 13px; }
+    .meal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .meal-actions button { flex: 1; padding: 9px 10px; font-size: 13px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, .8fr);
+      gap: 20px;
+      align-items: start;
+      margin-top: 30px;
+    }
+
+    .panel {
+      padding: 20px;
+          border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 { margin-bottom: 5px; }
+    .panel-sub { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+
+    .shop-list { display: grid; gap: 8px; }
+
+    .shop-item {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border: 1px solid #edf0ea;
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .shop-item.have { background: #f1f6ef; }
+    .shop-item.have .item-name { color: #778078; text-decoration: line-through; }
+
+    .shop-item input { width: 17px; height: 17px; accent-color: var(--green); }
+    .item-name { font-weight: 600; }
+    .item-qty { color: var(--muted); white-space: nowrap; font-size: 13px; }
+
+    .item-buttons { display: flex; gap: 5px; }
+    .tiny {
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: var(--green-dark);
+      background: #edf3eb;
+      font-size: 12px;
+    }
+    .tiny.remove { color: #8b5143; background: #fbefeb; }
+
+    .empty { padding: 14px; color: var(--muted); text-align: center; }
+
+    .cook-block {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+    .cook-block:first-of-type { border-top: 0; }
+    .cook-block strong { display: block; margin-bottom: 5px; }
+    .cook-block p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(25, 34, 28, .55);
+    }
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(720px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(0,0,0,.22);
+    }
+
+    .modal-top {
+      position: relative;
+      height: 220px;
+      background: linear-gradient(135deg, #e5eee0, #f6e6ce);
+    }
+    .modal-top img { width: 100%; height: 100%; object-fit: cover; }
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      color: #27352b;
+      background: rgba(255,255,255,.94);
+      font-size: 22px;
+    }
+    .modal-content { padding: 22px; }
+    .modal-content h2 { margin-bottom: 5px; }
+    .modal-content h3 { margin: 20px 0 8px; font-size: 16px; }
+    .modal-content ul, .modal-content ol { padding-left: 22px; }
+    .modal-content li { margin: 6px 0; }
+    .recipe-note { color: var(--muted); }
+
+    footer { padding: 0 0 28px; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 850px) {
+      .week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 22px, 1180px); }
+      header { padding-top: 25px; }
+      .week { grid-template-columns: 1fr; }
+      .photo { height: 190px; }
+      .controls { width: 100%; }
+      .controls .primary { flex: 1; }
+      .panel { padding: 16px; }
+      .shop-item { grid-template-columns: 22px minmax(0, 1fr); }
+      .item-buttons { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topline">
+      <div>
+        <h1>Меню на неделю</h1>
+        <p class="subtitle">7 основных блюд · без рыбы · на <span id="headerServings">2</span> человек</p>
+      </div>
+      <div class="controls">
+        <div class="servings" aria-label="Количество порций">
+          <button id="minus" aria-label="Уменьшить количество порций">−</button>
+          <strong id="servings">2</strong>
+          <button id="plus" aria-label="Увеличить количество порций">+</button>
+          <span>порции</span>
+        </div>
+        <button class="primary" id="generate">🎲 Новая неделя</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Ваш план</h2>
+                <div class="hint">Нажмите на блюдо, чтобы открыть рецепт. Можно заменить любой день.</div>
+      </div>
+    </div>
+    <section class="week" id="week" aria-label="Меню на неделю"></section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Список покупок</h2>
+        <p class="panel-sub">Отметьте то, что уже есть дома. Ненужные продукты можно убрать или заменить.</p>
+        <div class="shop-list" id="shopping"></div>
+      </section>
+
+      <aside class="panel">
+        <h2>Готовка блоками</h2>
+        <p class="panel-sub">Чтобы меньше готовить каждый день, распределите заготовки на три подхода.</p>
+        <div id="cookPlan"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="wrap">Изменения сохраняются в этом браузере автоматически.</footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <img id="modalImage" alt="">
+        <button class="close" id="closeModal" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+<script>
+  const recipes = [
+    {
+      id: "chicken-rice", title: "Курица с рисом и овощами", emoji: "🍗",
+      image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=1000&q=80",
+      time: 40, ingredients: [
+        ["Куриное филе", 350, "г", ["Индейка", "Куриные бёдра"]],
+        ["Рис", 160, "г", ["Булгур", "Кускус"]],
+        ["Морковь", 1, "шт.", ["Перец сладкий"]],
+        ["Лук", 1, "шт.", ["Лук-порей"]],
+        ["Масло растительное", 1, "ст. л.", ["Оливковое масло"]]
+      ],
+      steps: ["Нарежьте курицу небольшими кусочками, лук — кубиками, морковь — кружочками.", "Обжарьте лук и курицу на масле 5–7 минут, добавьте морковь.", "Всыпьте промытый рис, добавьте 320 мл воды, посолите и накройте крышкой.", "Готовьте на слабом огне 18–20 минут, затем дайте постоять под крышкой ещё 5 минут."]
+    },
+    {
+      id: "pasta-meat", title: "Паста с томатным соусом и фаршем", emoji: "🍝",
+      image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1000&q=80",
+      time: 30, ingredients: [
+        ["Макароны", 180, "г", ["Спагетти", "Паста из твёрдых сортов"]],
+        ["Фарш говяжий", 250, "г", ["Фарш индейки", "Фарш куриный"]],
+        ["Томаты рубленые", 200, "г", ["Пассата", "Томатная паста"]],
+        ["Лук", 1, "шт.", ["Лук-порей"]],
+        ["Сыр твёрдый", 40, "г", ["Пармезан", "Моцарелла"]]
+      ],
+      steps: ["Отварите макароны по инструкции на упаковке.", "Мелко нарежьте лук и обжарьте с фаршем 8–10 минут, разбивая комочки.", "Добавьте томаты, соль и перец. Тушите соус 10 минут.", "Смешайте соус с пастой и подавайте с тёртым сыром."]
+    },
+    {
+      id: "meatballs", title: "Тефтели с гречкой", emoji: "🍲",
+      image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80",
+      time: 45, ingredients: [
+        ["Фарш говяжий", 300, "г", ["Фарш индейки", "Фарш куриный"]],
+        ["Гречка", 160, "г", ["Рис", "Булгур"]],
+        ["Томаты рубленые", 150, "г", ["Пассата", "Сметана"]],
+        ["Лук", 1, "шт.", ["Лук-порей"]],
+        ["Яйцо", 1, "шт.", ["2 ст. л. йогурта"]]
+      ],
+      steps: ["Смешайте фарш с яйцом, половиной мелко нарезанного лука, солью и перцем.", "Сформируйте небольшие тефтели и обжарьте их до румяности.", "Добавьте томаты и 100 мл воды, накройте крышкой и тушите 20 минут.", "Отдельно сварите гречку по инструкции и подавайте вместе."]
+    },
+    {
+      id: "potato-chicken", title: "Запечённая курица с картофелем", emoji: "🥔",
+      image: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=1000&q=80",
+      time: 55, ingredients: [
+        ["Куриные бёдра", 400, "г", ["Куриное филе", "Индейка"]],
+        ["Картофель", 450, "г", ["Батат", "Морковь"]],
+        ["Морковь", 1, "шт.", ["Перец сладкий"]],
+        ["Масло растительное", 1, "ст. л.", ["Оливковое масло"]],
+                ["Чеснок", 2, "зуб.", ["Сухой чеснок"]]
+      ],
+      steps: ["Разогрейте духовку до 200 °C.", "Нарежьте картофель и морковь крупными кусочками. Смешайте с маслом, чесноком, солью и перцем.", "Выложите овощи и курицу в форму одним слоем.", "Запекайте 40–45 минут, пока курица не будет полностью готова."]
+    },
+    {
+      id: "lentil-curry", title: "Чечевица с овощами и рисом", emoji: "🍛",
+      image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80",
+      time: 35, ingredients: [
+        ["Чечевица красная", 160, "г", ["Чечевица зелёная", "Нут"]],
+        ["Рис", 140, "г", ["Булгур", "Кускус"]],
+        ["Томаты рубленые", 200, "г", ["Пассата"]],
+        ["Морковь", 1, "шт.", ["Перец сладкий"]],
+        ["Кокосовое молоко", 100, "мл", ["Сливки", "Йогурт натуральный"]]
+      ],
+      steps: ["Промойте чечевицу. Нарежьте морковь небольшими кубиками.", "В кастрюле соедините чечевицу, морковь, томаты и 250 мл воды.", "Тушите 20–25 минут до мягкости чечевицы. В конце добавьте кокосовое молоко, соль и специи.", "Отдельно сварите рис и подавайте с чечевичным карри."]
+    },
+    {
+      id: "turkey-bulgur", title: "Индейка с булгуром", emoji: "🥘",
+      image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80",
+      time: 35, ingredients: [
+        ["Филе индейки", 300, "г", ["Куриное филе", "Куриные бёдра"]],
+        ["Булгур", 160, "г", ["Рис", "Кускус"]],
+        ["Перец сладкий", 1, "шт.", ["Морковь"]],
+        ["Лук", 1, "шт.", ["Лук-порей"]],
+        ["Йогурт натуральный", 80, "г", ["Сметана"]]
+      ],
+      steps: ["Нарежьте индейку и овощи небольшими кусочками.", "Обжарьте индейку с луком 6–8 минут, добавьте перец и готовьте ещё 3 минуты.", "Добавьте промытый булгур и 300 мл воды. Накройте крышкой и готовьте около 15 минут.", "Подавайте с йогуртом, посолив и поперчив по вкусу."]
+    },
+    {
+      id: "baked-pasta", title: "Запеканка из пасты с курицей", emoji: "🧀",
+      image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1000&q=80",
+      time: 45, ingredients: [
+        ["Макароны", 180, "г", ["Спагетти", "Паста из твёрдых сортов"]],
+        ["Куриное филе", 250, "г", ["Индейка"]],
+        ["Сыр твёрдый", 70, "г", ["Моцарелла"]],
+        ["Сливки", 120, "мл", ["Молоко", "Йогурт натуральный"]],
+        ["Томаты", 2, "шт.", ["Томаты черри"]]
+      ],
+      steps: ["Отварите макароны до состояния аль денте. Разогрейте духовку до 190 °C.", "Нарежьте курицу и быстро обжарьте до готовности.", "Смешайте пасту, курицу, нарезанные томаты и сливки, переложите в форму.", "Посыпьте сыром и запекайте 15–20 минут."]
+    },
+    {
+      id: "bean-chili", title: "Чили с фасолью и рисом", emoji: "🌶️",
+      image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80",
+      time: 35, ingredients: [
+        ["Фасоль консервированная", 240, "г", ["Нут консервированный"]],
+        ["Кукуруза консервированная", 100, "г", ["Фасоль"]],
+        ["Томаты рубленые", 200, "г", ["Пассата"]],
+        ["Рис", 140, "г", ["Булгур"]],
+        ["Лук", 1, "шт.", ["Лук-порей"]]
+      ],
+      steps: ["Мелко нарежьте лук и обжарьте его в кастрюле 4 минуты.", "Добавьте томаты и специи по вкусу, тушите 8 минут.", "Вмешайте фасоль и кукурузу, прогрейте ещё 10 минут.", "Сварите рис и подавайте с чили."]
+    },
+    {
+      id: "pork-veg", title: "Свинина с овощами и картофелем", emoji: "🍖",
+      image: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=1000&q=80",
+      time: 45, ingredients: [
+        ["Свинина", 300, "г", ["Куриное филе", "Индейка"]],
+        ["Картофель", 400, "г", ["Батат"]],
+        ["Морковь", 1, "шт.", ["Перец сладкий"]],
+        ["Лук", 1, "шт.", ["Лук-порей"]],
+        ["Масло растительное", 1, "ст. л.", ["Оливковое масло"]]
+      ],
+          steps: ["Нарежьте мясо небольшими кусочками, картофель и морковь — кубиками.", "Обжарьте свинину с луком 7–8 минут.", "Добавьте овощи и 150 мл воды, посолите и накройте крышкой.", "Тушите 25–30 минут, периодически помешивая."]
+    },
+    {
+      id: "omelette-potato", title: "Картофельная фриттата с салатом", emoji: "🍳",
+      image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1000&q=80",
+      time: 30, ingredients: [
+        ["Яйцо", 4, "шт.", ["Яичный белок"]],
+        ["Картофель", 300, "г", ["Батат"]],
+        ["Сыр твёрдый", 40, "г", ["Моцарелла"]],
+        ["Томаты", 2, "шт.", ["Огурец"]],
+        ["Листья салата", 80, "г", ["Шпинат"]]
+      ],
+      steps: ["Нарежьте картофель тонкими ломтиками и обжарьте на сковороде до мягкости.", "Взбейте яйца с солью и перцем, добавьте тёртый сыр.", "Залейте картофель яичной смесью, накройте крышкой и готовьте на слабом огне 8–10 минут.", "Подавайте с салатом и нарезанными томатами."]
+    },
+    {
+      id: "chicken-wrap", title: "Тёплые роллы с курицей", emoji: "🌯",
+      image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80",
+      time: 25, ingredients: [
+        ["Тортилья", 2, "шт.", ["Лаваш"]],
+        ["Куриное филе", 250, "г", ["Индейка"]],
+        ["Йогурт натуральный", 80, "г", ["Сметана"]],
+        ["Огурец", 1, "шт.", ["Перец сладкий"]],
+        ["Листья салата", 60, "г", ["Шпинат"]]
+      ],
+      steps: ["Нарежьте курицу полосками, приправьте и обжарьте до готовности.", "Смешайте йогурт с солью и небольшим количеством чеснока.", "На тортильи выложите салат, нарезанный огурец, курицу и соус.", "Заверните роллы и прогрейте на сухой сковороде по 1 минуте с каждой стороны."]
+    },
+    {
+      id: "stuffed-pepper", title: "Перцы с фаршем и рисом", emoji: "🫑",
+      image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80",
+      time: 50, ingredients: [
+        ["Перец сладкий", 3, "шт.", ["Кабачок"]],
+        ["Фарш говяжий", 250, "г", ["Фарш индейки", "Фарш куриный"]],
+        ["Рис", 100, "г", ["Булгур"]],
+        ["Томаты рубленые", 180, "г", ["Пассата"]],
+        ["Лук", 1, "шт.", ["Лук-порей"]]
+      ],
+      steps: ["Отварите рис до полуготовности. Срежьте верхушки перцев и удалите семена.", "Смешайте фарш, рис и мелко нарезанный лук, посолите и поперчите.", "Наполните перцы начинкой и поставьте в глубокую кастрюлю или форму.", "Залейте томатами с небольшим количеством воды и тушите под крышкой 35–40 минут."]
+    },
+    {
+      id: "beef-noodles", title: "Говядина с лапшой и овощами", emoji: "🥢",
+      image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1000&q=80",
+      time: 30, ingredients: [
+        ["Говядина", 250, "г", ["Куриное филе", "Индейка"]],
+        ["Лапша", 180, "г", ["Спагетти"]],
+        ["Морковь", 1, "шт.", ["Перец сладкий"]],
+        ["Соевый соус", 2, "ст. л.", ["Тамари"]],
+        ["Брокколи", 180, "г", ["Стручковая фасоль"]]
+      ],
+      steps: ["Отварите лапшу по инструкции. Нарежьте говядину тонкими полосками.", "Быстро обжарьте мясо на хорошо разогретой сковороде 4–5 минут.", "Добавьте овощи и соевый соус, готовьте ещё 6–8 минут.", "Смешайте с лапшой и подавайте горячим."]
+    },
+    {
+      id: "couscous-chicken", title: "Кускус с курицей и овощами", emoji: "🥗",
+      image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80",
+      time: 25, ingredients: [
+        ["Кускус", 160, "г", ["Булгур"]],
+        ["Куриное филе", 250, "г", ["Индейка"]],
+        ["Кабачок", 1, "шт.", ["Баклажан"]],
+        ["Перец сладкий", 1, "шт.", ["Морковь"]],
+        ["Лимон", 0.5, "шт.", ["Лайм"]]
+      ],
+      steps: ["Залейте кускус кипятком по инструкции и накройте на 5 минут.", "Нарежьте курицу и овощи, обжарьте курицу до готовности.", "Добавьте овощи и готовьте ещё 6–8 минут, пока они не станут мягкими.", "Разрыхлите кускус вилкой, добавьте курицу с овощами и немного лимонного сока."]
+    }
+  ];
+  const days = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"];
+  const initialWeek = recipes.slice(0, 7).map(r => r.id);
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("weekly-menu-state"));
+      if (saved && Array.isArray(saved.week) && saved.week.length === 7) {
+        return { servings: saved.servings || 2, week: saved.week, pantry: saved.pantry || [], excluded: saved.excluded || [], swaps: saved.swaps || {} };
+      }
+    } catch (e) {}
+    return { servings: 2, week: initialWeek, pantry: [], excluded: [], swaps: {} };
+  }
+
+  let state = loadState();
+  const getRecipe = id => recipes.find(r => r.id === id) || recipes[0];
+  const effectiveName = raw => state.swaps[raw] || raw;
+
+  function save() {
+    localStorage.setItem("weekly-menu-state", JSON.stringify(state));
+  }
+
+  function renderWeek() {
+    document.getElementById("servings").textContent = state.servings;
+    document.getElementById("headerServings").textContent = state.servings;
+
+    document.getElementById("week").innerHTML = state.week.map((id, index) => {
+      const r = getRecipe(id);
+      return `<article class="meal">
+        <div class="photo">
+          <img src="${r.image}" alt="${r.title}" onerror="this.style.display='none'">
+          <span class="emoji" aria-hidden="true">${r.emoji}</span>
+          <span class="day-tag">${days[index]}</span>
+        </div>
+        <div class="meal-body">
+          <h3>${r.title}</h3>
+          <div class="meal-meta">⏱ ${r.time} минут · на ${state.servings} ${state.servings === 1 ? "порцию" : "порции"}</div>
+          <div class="meal-actions">
+            <button class="secondary" onclick="openRecipe(${index})">Рецепт</button>
+            <button class="secondary" onclick="swapMeal(${index})">Заменить</button>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+
+    renderShopping();
+    renderCookPlan();
+  }
+
+  function itemKey(name, unit) { return `${name}|${unit}`; }
+
+  function renderShopping() {
+    const totals = new Map();
+    state.week.forEach(id => {
+      getRecipe(id).ingredients.forEach(([raw, qty, unit]) => {
+        const name = effectiveName(raw);
+        const key = itemKey(name, unit);
+        if (!totals.has(key)) totals.set(key, { name, unit, qty: 0, sources: [] });
+        const item = totals.get(key);
+        item.qty += qty * state.servings / 2;
+        item.sources.push(raw);
+      });
+    });
+
+    const list = [...totals.entries()].filter(([key]) => !state.excluded.includes(key));
+    document.getElementById("shopping").innerHTML = list.length ? list.map(([key, item]) => {
+      const checked = state.pantry.includes(key);
+      const candidates = [...new Set(item.sources.flatMap(raw => {
+        const found = recipes.flatMap(r => r.ingredients).find(ing => ing[0] === raw);
+        return found ? found[3] : [];
+      }))].filter(x => x !== item.name);
+      return `<div class="shop-item ${checked ? "have" : ""}">
+        <input type="checkbox" aria-label="Уже есть: ${item.name}" ${checked ? "checked" : ""} onchange="togglePantry('${encodeURIComponent(key)}')">
+        <span class="item-name">${item.name} <span class="item-qty">${formatQty(item.qty)} ${item.unit}</span></span>
+        <span class="item-buttons">
+          ${candidates.length ? `<button class="tiny" onclick="replaceItem('${encodeURIComponent(key)}')">Замена</button>` : ""}
+          <button class="tiny remove" onclick="removeItem('${encodeURIComponent(key)}')">Убрать</button>
+        </span>
+      </div>`;
+    }).join("") : `<div class="empty">Список покупок пуст.</div>`;
+  }
+
+  function formatQty(n) {
+    if (Math.abs(n - Math.round(n)) < 0.001) return String(Math.round(n));
+    return String(Number(n.toFixed(1))).replace(".", ",");
+  }
+
+  function togglePantry(encoded) {
+    const key = decodeURIComponent(encoded);
+    state.pantry = state.pantry.includes(key) ? state.pantry.filter(x => x !== key) : [...state.pantry, key];
+    save(); renderShopping();
+  }
+
+  function removeItem(encoded) {
+    const key = decodeURIComponent(encoded);
+    state.excluded = [...new Set([...state.excluded, key])];
+    save(); renderShopping();
+  }
+
+  function replaceItem(encoded) {
+    const key = decodeURIComponent(encoded);
+    const [name] = key.split("|");
+    const sources = state.week.flatMap(id => getRecipe(id).ingredients)
+      .filter(ing => effectiveName(ing[0]) === name);
+    const alternatives = [...new Set(sources.flatMap(ing => ing[3] || []))].filter(x => x !== name);
+    if (!alternatives.length) return;
+    const answer = prompt(`На что заменить «${name}»?\n\n${alternatives.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n\nВведите номер варианта:`, "1");
+    const index = Number(answer) - 1;
+    if (Number.isInteger(index) && alternatives[index]) {
+      sources.forEach(ing => { state.swaps[ing[0]] = alternatives[index]; });
+      state.pantry = state.pantry.filter(x => x !== key);
+      save(); renderWeek();
+    }
+  }
+
+  function swapMeal(index) {
+    const current = state.week[index];
+    const otherIds = recipes.filter(r => r.id !== current).map(r => r.id);
+    const next = otherIds[Math.floor(Math.random() * otherIds.length)];
+    state.week[index] = next;
+    state.excluded = [];
+    save(); renderWeek();
+  }
+
+  function generateWeek() {
+    const pool = [...recipes].sort(() => Math.random() - .5);
+    state.week = pool.slice(0, 7).map(r => r.id);
+    state.excluded = [];
+    save(); renderWeek();
+  }
+
+  function renderCookPlan() {
+    const ranges = [
+      { start: 0, end: 2, title: "Блок 1 · начало недели", label: "Дни 1–2" },
+      { start: 2, end: 4, title: "Блок 2 · середина недели", label: "Дни 3–4" },
+      { start: 4, end: 7, title: "Блок 3 · конец недели", label: "Дни 5–7" }
+    ];
+
+    document.getElementById("cookPlan").innerHTML = ranges.map(block => {
+      const names = state.week.slice(block.start, block.end).map((id, offset) =>
+        `${days[block.start + offset]} — ${getRecipe(id).title}`
+      );
+      return `<div class="cook-block">
+        <strong>${block.title} <span class="hint">(${block.label})</span></strong>
+        <p>Приготовьте блюда этого блока заранее или подготовьте основные ингредиенты: ${names.join("; ")}.</p>
+      </div>`;
+    }).join("");
+  }
+
+  function openRecipe(index) {
+    const r = getRecipe(state.week[index]);
+    document.getElementById("modalImage").src = r.image;
+    document.getElementById("modalImage").alt = r.title;
+    document.getElementById("modalContent").innerHTML = `
+      <div class="recipe-note">${days[index]} · ⏱ ${r.time} минут · ${state.servings} ${state.servings === 1 ? "порция" : "порции"}</div>
+      <h2 id="modalTitle">${r.title}</h2>
+      <h3>Ингредиенты</h3>
+      <ul>${r.ingredients.map(([raw, qty, unit]) =>
+        `<li>${formatQty(qty * state.servings / 2)} ${unit} ${effectiveName(raw)}</li>`
+      ).join("")}</ul>
+      <h3>Приготовление</h3>
+      <ol>${r.steps.map(step => `<li>${step}</li>`).join("")}</ol>`;
+    document.getElementById("modal").classList.add("open");
+  }
+
+  document.getElementById("minus").addEventListener("click", () => {
+    state.servings = Math.max(1, state.servings - 1);
+    save(); renderWeek();
+  });
+
+  document.getElementById("plus").addEventListener("click", () => {
+    state.servings = Math.min(20, state.servings + 1);
+    save(); renderWeek();
+  });
+
+  document.getElementById("generate").addEventListener("click", generateWeek);
+  document.getElementById("closeModal").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+  document.getElementById("modal").addEventListener("click", e => {
+    if (e.target.id === "modal") e.currentTarget.classList.remove("open");
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.getElementById("modal").classList.remove("open");
+  });
+
+  renderWeek();
+</script>
+</body>
+</html>
